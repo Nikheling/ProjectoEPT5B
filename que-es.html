@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del taller al emprendimiento · EPT 5.° B</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tw-config.js"></script>
+<link rel="stylesheet" href="assets/css/ept.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  /* Tarjetas que se voltean (mitos vs. realidad) */
+  .flip { perspective: 900px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  .flip-in { position: relative; min-height: 190px; transition: transform .6s; transform-style: preserve-3d; }
+  .flip.is-on .flip-in { transform: rotateY(180deg); }
+  .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; padding: 22px; }
+  .flip-back { transform: rotateY(180deg); }
+  @media (hover: hover) { .flip:hover .flip-in { transform: rotateY(180deg); } }
+
+  /* Hoja de carta con renglones */
+  .lined { background-image: repeating-linear-gradient(transparent 0 33px, rgba(99, 117, 69, .25) 33px 34px); }
+
+  /* Opción elegida en el quiz */
+  .opt.is-right::before { --fill: #9BA685; }
+  .opt.is-wrong::before { --fill: #e2d9c3; }
+  .opt:disabled { cursor: default; }
+</style>
+</head>
+<body class="bg-pattern bg-paper font-body text-ink min-h-screen overflow-x-hidden" data-page="que-es">
+
+  <!-- Barra superior -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b-2 border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="menu.html" class="font-marker text-2xl">← Menú</a>
+      <nav class="hidden md:flex gap-1 font-hand text-lg" aria-label="Secciones">
+        <a href="#que-es" class="px-2 hover:underline">¿Qué es?</a>
+        <a href="#mitos" class="px-2 hover:underline">Mitos</a>
+        <a href="#vida" class="px-2 hover:underline">En la vida</a>
+        <a href="#quiz" class="px-2 hover:underline">¿Qué harías?</a>
+        <a href="#nosotros" class="px-2 hover:underline">Nosotros</a>
+      </nav>
+      <button type="button" data-proyecto-chip class="btn-sketch px-3 py-1 gap-2 text-sm" style="--fill:#f6f6ea"></button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-16">
+
+    <!-- ===== Portada de la página ===== -->
+    <section class="pt-10 pb-6 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+      <div>
+        <p class="font-hand text-lg text-olive"><span data-pagenum></span> · Para empezar</p>
+        <h1 class="font-marker font-bold text-6xl md:text-7xl leading-[.9]">Del taller al <span class="scribble">emprendimiento</span></h1>
+        <p class="mt-4 text-lg max-w-xl">Qué es EPT, para qué nos sirve fuera del colegio y quiénes armamos este recorrido.</p>
+      </div>
+      <aside class="sticky-note p-5 pt-6 max-w-xs mx-auto md:mx-0">
+        <p class="font-hand text-sm text-olive uppercase tracking-wider">En 1 frase</p>
+        <p class="font-marker text-2xl leading-tight">EPT es donde aprendimos a convertir lo que sabemos hacer en algo que se valora y se puede vender.</p>
+      </aside>
+    </section>
+
+    <!-- ===== ¿Qué es EPT? ===== -->
+    <section id="que-es" class="pt-8">
+      <h2 class="font-marker font-bold text-5xl leading-none mb-5">¿Qué es EPT?</h2>
+
+      <div class="grid md:grid-cols-[1.5fr_1fr] gap-5">
+        <!-- Definición tipo diccionario -->
+        <article class="tile t-paper p-6" style="--r:24px">
+          <p class="flex items-baseline gap-3 flex-wrap">
+            <span class="font-marker font-bold text-6xl leading-none">EPT</span>
+            <span class="font-hand text-lg text-olive">/ e · pe · té /</span>
+            <span class="font-hand text-lg italic">sustantivo</span>
+          </p>
+          <ol class="mt-4 space-y-3 list-decimal pl-5 text-[1.05rem]">
+            <li><b>Educación para el Trabajo.</b> Área de la secundaria en el Perú cuya competencia es
+              <span class="shape inline-block px-2 py-0.5" style="--r:10px; --fill:#EBEBD8">gestionar proyectos de emprendimiento económico o social</span>.</li>
+            <li><i>(en la práctica)</i> El lugar donde una idea pasa por el taller, el diseño, el plan y la venta hasta volverse un emprendimiento.</li>
+          </ol>
+          <p class="mt-4 font-hand text-xl text-deep border-l-4 border-sage pl-3">Ejemplo de uso: <i>“En EPT hicimos trufas de pecana y les calculamos el precio.”</i></p>
+        </article>
+
+        <!-- EPT en números -->
+        <div class="tile t-olive p-6 flex flex-col justify-center gap-4" style="--r:24px">
+          <p class="font-hand text-lg text-paper/80">EPT en números</p>
+          <p class="flex items-baseline gap-3"><span class="font-marker font-bold text-6xl leading-none">4</span><span class="font-hand text-xl">años de secundaria</span></p>
+          <p class="flex items-baseline gap-3"><span class="font-marker font-bold text-6xl leading-none">4</span><span class="font-hand text-xl">niveles: crear, diseñar, gestionar y vender</span></p>
+          <p class="flex items-baseline gap-3"><span class="font-marker font-bold text-6xl leading-none">1</span><span class="font-hand text-xl">meta: emprender de verdad</span></p>
+        </div>
+      </div>
+
+      <!-- Tres preguntas -->
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="tile t-paper no-pattern p-5" style="--r:22px">
+          <svg class="w-12 h-12 boil" aria-hidden="true"><use href="#d-bulb" class="doodle"/></svg>
+          <h3 class="font-marker font-bold text-3xl leading-none mt-1">¿Para qué sirve?</h3>
+          <p class="mt-2">Para pasar de “tengo una idea” a “tengo algo que funciona”: hacerlo, mejorarlo, organizarlo y darlo a conocer.</p>
+        </div>
+        <div class="tile t-paper no-pattern p-5" style="--r:22px">
+          <svg class="w-12 h-12 boil" aria-hidden="true"><use href="#d-gear" class="doodle"/></svg>
+          <h3 class="font-marker font-bold text-3xl leading-none mt-1">¿Cómo se aprende?</h3>
+          <p class="mt-2">Haciendo. Cada técnica (Design Thinking, Lean Canvas, AIDA) se aplicó a un proyecto real, no solo en el cuaderno.</p>
+        </div>
+        <div class="tile t-paper no-pattern p-5" style="--r:22px">
+          <svg class="w-12 h-12 boil" aria-hidden="true"><use href="#d-trophy" class="doodle"/></svg>
+          <h3 class="font-marker font-bold text-3xl leading-none mt-1">¿Por qué importa hoy?</h3>
+          <p class="mt-2">Porque crear, organizarse y comunicar una idea sirve igual para un negocio propio que para cualquier trabajo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Mitos vs. realidad ===== -->
+    <section id="mitos" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">Mitos vs. realidad</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Toca cada mito para ver lo que de verdad es.</p>
+      <div id="mitos-grid" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ===== EPT en la vida real ===== -->
+    <section id="vida" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">EPT en la vida real</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Situación → habilidad EPT → año en que la aprendimos.</p>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="tile t-sage p-5" style="--r:24px">
+          <h3 class="font-marker font-bold text-3xl leading-none mb-3"><svg class="w-10 h-10 inline-block align-middle -mt-2 boil" aria-hidden="true"><use href="#d-casa" class="doodle"/></svg> En la vida diaria</h3>
+          <ul id="vida-diaria" class="space-y-2.5"></ul>
+        </div>
+        <div class="tile t-deep p-5" style="--r:24px">
+          <h3 class="font-marker font-bold text-3xl leading-none mb-3"><svg class="w-10 h-10 inline-block align-middle -mt-2 boil" aria-hidden="true"><use href="#d-maletin" class="doodle"/></svg> En el trabajo</h3>
+          <ul id="vida-trabajo" class="space-y-2.5"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Quiz ===== -->
+    <section id="quiz" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">¿Qué harías?</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Elige una respuesta y descubre qué herramienta de EPT usaste sin darte cuenta.</p>
+      <div id="quiz-box" class="tile t-paper p-5 md:p-7" style="--r:26px" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== Nosotros ===== -->
+    <section id="nosotros" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">Nosotros</h2>
+      <p class="font-hand text-xl mt-1 mb-5">I.E. José Gálvez 2056 · 5.° B</p>
+
+      <button type="button" id="btn-integrantes" class="btn-sketch px-6 py-1.5 font-marker text-3xl" aria-expanded="false" aria-controls="lista-integrantes">Integrantes ↓</button>
+      <ul id="lista-integrantes" hidden class="shape mt-4 p-5 max-w-md font-marker text-3xl leading-tight space-y-1" style="--fill:#f6f6ea; --r:20px">
+        <li>Ayma Leon</li>
+        <li>Pérez Gallardo</li>
+        <li>Povis Jesús</li>
+        <li>Mori Pinchi</li>
+      </ul>
+
+      <!-- Carta del equipo -->
+      <article class="tile t-paper no-pattern mt-8 p-6 md:p-10 lined" style="--r:10px 10px 28px 10px">
+        <p class="font-hand text-lg text-olive">Carta del equipo</p>
+        <h3 class="font-marker font-bold text-4xl leading-none mb-4">¿Por qué hicimos esto?</h3>
+        <div class="font-hand text-2xl leading-[34px] space-y-[34px]">
+          <p>Quisimos retratar, en un recorrido interactivo, todo lo que aprendimos en estos últimos 4 años en EPT.</p>
+          <p>Por eso cada técnica —Design Thinking, Lean Canvas, AIDA, Crea y Emprende y las demás— no solo se lee aquí: se toca y se prueba.</p>
+          <p>Creemos que es la mejor manera de mostrar lo mucho que hemos aprendido en el área.</p>
+        </div>
+        <p class="mt-8 font-marker text-3xl text-right">— Ayma, Pérez, Povis y Mori</p>
+      </article>
+
+      <!-- Cómo se hizo -->
+      <div class="mt-8">
+        <h3 class="font-marker font-bold text-3xl leading-none mb-3">Cómo se hizo esta página</h3>
+        <ol class="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
+          <li class="shape p-4" style="--fill:#f6f6ea"><b class="font-marker text-2xl block">1 · Contenido</b>Juntamos lo que se vio en los 4 años de EPT.</li>
+          <li class="shape p-4" style="--fill:#f6f6ea"><b class="font-marker text-2xl block">2 · Bocetos</b>Probamos varios estilos (cuaderno, feria, videojuego…).</li>
+          <li class="shape p-4" style="--fill:#f6f6ea"><b class="font-marker text-2xl block">3 · Estilo</b>Elegimos bento, doodles de Design Thinking y líneas que tiemblan.</li>
+          <li class="shape p-4" style="--fill:#f6f6ea"><b class="font-marker text-2xl block">4 · Construcción</b>HTML, Tailwind CSS y JavaScript, probado en celular y PC.</li>
+        </ol>
+      </div>
+    </section>
+
+    <nav data-pagenav class="mt-16 pt-6 border-t-2 border-dashed border-ink/20 flex items-center gap-4" aria-label="Páginas"></nav>
+    <p class="mt-6 text-center font-hand text-olive">I.E. José Gálvez 2056 · 5.° B</p>
+  </main>
+
+  <script src="assets/js/ept.js"></script>
+  <script src="assets/js/que-es.js"></script>
+</body>
+</html>

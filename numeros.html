@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los números del negocio · EPT 5.° B</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tw-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/css/ept.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  /* Números editables dentro del texto */
+  .num { width: 4.2em; background: transparent; border: 0; border-bottom: 2px dashed #637545; font: inherit; text-align: right; color: inherit; padding: 0 2px; }
+  .num:focus { outline: none; border-bottom-style: solid; background: rgba(155,166,133,.25); }
+  .num::-webkit-inner-spin-button { opacity: .4; }
+
+  /* Lista de compras con borde de ticket */
+  .ticket-fila { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dashed rgba(31,36,22,.25); }
+  .ticket-corte { height: 12px; background: radial-gradient(circle at 6px 0, transparent 6px, #f6f6ea 6.5px) 0 0 / 12px 12px repeat-x; }
+
+  /* Etiqueta colgante de la mano de obra */
+  .etiqueta { position: relative; transform: rotate(-2deg); }
+  .etiqueta::after { content: ''; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; border: 3px solid #1f2416; border-radius: 50%; background: #EBEBD8; transform: translateY(-50%); }
+  @media (max-width: 767px) { .etiqueta { transform: none; } .etiqueta::after { left: 50%; top: -9px; transform: translateX(-50%); } }
+
+  /* Minijuego fijo / variable */
+  .carta.ok::before { --fill: #9BA685; }
+  .carta.mal::before { --fill: #EBEBD8; }
+
+  /* Deslizadores con estilo de marcador */
+  input[type=range] { accent-color: #455230; }
+
+  /* Trufas que se mueven un poco */
+  @keyframes saltito { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+  .saltito { animation: saltito 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .saltito { animation: none; } }
+
+  /* Tarjetas de errores (giran) */
+  .flip { perspective: 900px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+  .flip-in { position: relative; min-height: 230px; transition: transform .6s; transform-style: preserve-3d; }
+  .flip.is-on .flip-in { transform: rotateY(180deg); }
+  .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+  .flip-back { transform: rotateY(180deg); }
+  @media (hover: hover) { .flip:hover .flip-in { transform: rotateY(180deg); } }
+</style>
+</head>
+<body class="bg-pattern bg-paper font-body text-ink min-h-screen overflow-x-hidden" data-page="numeros">
+
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b-2 border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="menu.html" class="font-marker text-2xl">← Menú</a>
+      <nav class="hidden md:flex gap-1 font-hand text-lg" aria-label="Secciones">
+        <a href="#costo" class="px-2 hover:underline">Costo</a>
+        <a href="#fijo-variable" class="px-2 hover:underline">¿Fijo o variable?</a>
+        <a href="#precio" class="px-2 hover:underline">Precio</a>
+        <a href="#equilibrio" class="px-2 hover:underline">Equilibrio</a>
+        <a href="#errores" class="px-2 hover:underline">Errores</a>
+      </nav>
+      <button type="button" data-proyecto-chip class="btn-sketch px-3 py-1 gap-2 text-sm" style="--fill:#f6f6ea"></button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-16">
+
+    <!-- ===== Inicio ===== -->
+    <section class="pt-10 pb-6 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+      <div>
+        <p class="font-hand text-lg text-olive"><span data-pagenum></span> · 1.er año · Presupuesto y costos</p>
+        <h1 class="font-marker font-bold text-6xl md:text-7xl leading-[.9]">Los números del <span class="scribble">negocio</span></h1>
+        <p class="mt-4 text-lg max-w-xl">Cuánto cuesta hacer una trufa, a cuánto venderla y cuántas hay que vender para no perder. Todos los números se pueden cambiar.</p>
+        <p class="mt-2 font-hand text-base opacity-70">Precios estimados, como ejemplo.</p>
+      </div>
+      <div class="relative flex flex-col items-center gap-4">
+        <div class="relative">
+          <svg class="w-40 h-40 boil saltito" aria-hidden="true"><use href="#d-trufa-pensando" class="doodle"/></svg>
+          <svg class="w-14 h-14 absolute -right-6 top-2 floaty boil" aria-hidden="true"><use href="#d-moneda" class="doodle"/></svg>
+        </div>
+        <aside class="sticky-note p-5 pt-6 max-w-xs">
+          <p class="font-hand text-sm text-olive uppercase tracking-wider">En 1 frase</p>
+          <p class="font-marker text-2xl leading-tight">Antes de vender, hay que saber cuánto cuesta: así el precio nunca te hace perder.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 1 · ¿Cuánto cuesta una trufa? ===== -->
+    <section id="costo" class="pt-10">
+      <h2 class="font-marker font-bold text-5xl leading-none">1 · ¿Cuánto cuesta una trufa?</h2>
+      <p class="font-hand text-xl mt-1 mb-5">La lista de compras de una tanda. Toca un precio para cambiarlo.</p>
+
+      <div class="grid md:grid-cols-[1.3fr_1fr] gap-6 items-start">
+        <div>
+          <div class="shape p-5 pb-3" style="--fill:#f6f6ea; --r:6px">
+            <div class="flex items-center gap-3 border-b-2 border-ink pb-2 mb-1">
+              <svg class="w-10 h-10" aria-hidden="true"><use href="#d-boleta" class="doodle"/></svg>
+              <div>
+                <p class="font-marker font-bold text-3xl leading-none">Lista de compras</p>
+                <p class="font-hand text-base">Tanda de <b id="t-n">26</b> trufas</p>
+              </div>
+            </div>
+            <div id="ticket"></div>
+            <div class="ticket-fila !border-b-0 !grid-cols-[1fr_auto] font-marker text-3xl pt-2">
+              <span>Total de la tanda</span><b id="t-total">S/ 0.00</b>
+            </div>
+          </div>
+          <label class="block mt-5">
+            <span class="font-hand text-xl">¿Cuántas trufas? <b id="t-n2" class="font-marker text-2xl">26</b></span>
+            <input id="t-slider" type="range" min="10" max="60" step="1" value="26" class="w-full mt-1">
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <!-- Etiqueta: por qué contar la mano de obra -->
+          <aside class="etiqueta shape p-4" style="--fill:#9BA685; --r:14px">
+            <div class="flex gap-3 items-start">
+              <svg class="w-12 h-12 shrink-0 boil" aria-hidden="true"><use href="#d-manos" class="doodle"/></svg>
+              <div>
+                <p class="font-marker font-bold text-2xl leading-none">¿Por qué cobrar la mano de obra?</p>
+                <p class="mt-1 text-[0.98rem]">Hacer trufas toma tiempo: moler, mezclar, bañar y empacar. Ese tiempo también vale. Si no lo contamos, el precio sale más bajo de lo real y <b>trabajamos gratis</b>.</p>
+                <p class="font-hand text-base mt-1">Pago de ejemplo: S/ 5 por hora por persona.</p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="tile t-deep p-5 text-center" style="--r:24px">
+            <p class="font-hand text-lg">Cada trufa nos cuesta</p>
+            <p id="t-unit" class="font-marker font-bold text-7xl leading-none">S/ 0.00</p>
+            <svg class="w-20 h-20 mx-auto mt-2 boil" aria-hidden="true"><use href="#d-trufa-sorpresa" class="doodle"/></svg>
+            <p class="font-hand text-lg mt-1">Mueve el número de trufas: el costo de <b>cada una</b> no cambia. Por eso estos gastos se llaman <b>variables</b>: suben junto con lo que produces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2 · ¿Fijo o variable? ===== -->
+    <section id="fijo-variable" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">2 · ¿Fijo o variable?</h2>
+      <p class="font-hand text-xl mt-1 mb-2">Fijo: se paga igual hagas 10 o 100 trufas. Variable: sube con cada trufa.</p>
+      <p class="font-hand text-xl mb-5">Elige para cada gasto. <span id="fv-marcador" class="font-marker text-2xl">0 de 8</span></p>
+      <div id="fv-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <div id="fv-final" class="mt-5" hidden></div>
+    </section>
+
+    <!-- ===== 3 · Ponle precio ===== -->
+    <section id="precio" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">3 · Ponle precio</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Mueve el precio y mira cómo reacciona la trufa.</p>
+      <div class="tile t-sage p-5 md:p-7" style="--r:26px">
+        <div class="grid md:grid-cols-[auto_1fr] gap-6 items-center">
+          <div class="text-center">
+            <svg id="p-cara" class="w-40 h-40 mx-auto boil saltito" aria-hidden="true"><use href="#d-trufa-feliz" class="doodle"/></svg>
+            <p class="font-marker font-bold text-6xl leading-none mt-1" id="p-precio">S/ 2.00</p>
+          </div>
+          <div>
+            <input id="p-slider" type="range" min="1" max="4" step="0.1" value="2" class="w-full" aria-label="Precio por trufa">
+            <div class="flex justify-between font-hand text-base"><span>S/ 1.00</span><span>S/ 4.00</span></div>
+            <p id="p-msg" class="font-marker text-3xl leading-tight mt-3" aria-live="polite"></p>
+            <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+              <div class="shape p-2" style="--fill:#f6f6ea"><span class="font-hand text-sm block">Costo por trufa</span><b id="p-costo" class="font-marker text-2xl"></b></div>
+              <div class="shape p-2" style="--fill:#f6f6ea"><span class="font-hand text-sm block">Ganas por trufa</span><b id="p-gana" class="font-marker text-2xl"></b></div>
+              <div class="shape p-2" style="--fill:#f6f6ea"><span class="font-hand text-sm block">Por tanda de 26</span><b id="p-tanda" class="font-marker text-2xl"></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4 · Punto de equilibrio ===== -->
+    <section id="equilibrio" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">4 · ¿Cuántas trufas para no perder?</h2>
+      <p class="font-hand text-xl mt-1 mb-5">El <b>punto de equilibrio</b>: cuando lo que entra (ingresos) alcanza a lo que sale (costos).</p>
+
+      <div class="grid lg:grid-cols-[1fr_1.6fr] gap-6 items-start">
+        <div class="flex flex-col gap-4">
+          <div class="shape p-4" style="--fill:#f6f6ea; --r:18px">
+            <p class="font-marker font-bold text-2xl leading-none mb-2">Costos fijos del mes</p>
+            <label class="flex justify-between items-center py-1"><span>Gas para el baño María</span><span>S/ <input id="e-gas" class="num" type="number" min="0" step="0.5" value="6"></span></label>
+            <label class="flex justify-between items-center py-1"><span>Pasajes para comprar</span><span>S/ <input id="e-pasajes" class="num" type="number" min="0" step="0.5" value="4"></span></label>
+            <p class="flex justify-between border-t-2 border-dashed border-ink/30 mt-1 pt-1 font-marker text-2xl"><span>Total fijos</span><b id="e-fijos"></b></p>
+          </div>
+          <div class="shape p-4" style="--fill:#f6f6ea; --r:18px">
+            <p class="flex justify-between items-center"><span>Costo por trufa <small class="font-hand opacity-70">(de la lista)</small></span><b id="e-cv" class="font-marker text-2xl"></b></p>
+            <p class="flex justify-between items-center"><span>Precio <small class="font-hand opacity-70">(del paso 3)</small></span><b id="e-precio" class="font-marker text-2xl"></b></p>
+          </div>
+          <div class="tile t-deep p-5 text-center" style="--r:24px">
+            <svg id="e-cara" class="w-20 h-20 mx-auto boil" aria-hidden="true"><use href="#d-trufa-feliz" class="doodle"/></svg>
+            <p class="font-hand text-lg" id="e-pre">Hay que vender al mes</p>
+            <p class="font-marker font-bold text-6xl leading-none" id="e-pe"></p>
+            <p class="font-hand text-lg mt-1" id="e-post"></p>
+          </div>
+          <p class="font-hand text-base opacity-80">Fórmula: costos fijos ÷ (precio − costo por trufa)</p>
+        </div>
+
+        <div class="shape p-3 md:p-5" style="--fill:#f6f6ea; --r:22px">
+          <div class="relative h-[300px] md:h-[380px]"><canvas id="grafico" aria-label="Gráfico de ingresos y costos según trufas vendidas" role="img"></canvas></div>
+          <div class="flex flex-wrap gap-4 justify-center font-hand text-lg mt-2">
+            <span class="flex items-center gap-2"><i class="inline-block w-6 h-1.5 rounded bg-[#455230]"></i> Ingresos</span>
+            <span class="flex items-center gap-2"><i class="inline-block w-6 h-1.5 rounded bg-[#9BA685]"></i> Costos totales</span>
+            <span class="flex items-center gap-2"><i class="inline-block w-4 h-4 rounded bg-[#9BA685]/30"></i> Pérdida · <i class="inline-block w-4 h-4 rounded bg-[#455230]/45"></i> Ganancia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5 · Errores ===== -->
+    <section id="errores" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">5 · Errores que hacen perder plata</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Toca cada tarjeta.</p>
+      <div id="errores-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <nav data-pagenav class="mt-16 pt-6 border-t-2 border-dashed border-ink/20 flex items-center gap-4" aria-label="Páginas"></nav>
+    <p class="mt-6 text-center font-hand text-olive">I.E. José Gálvez 2056 · 5.° B</p>
+  </main>
+
+  <script src="assets/js/ept.js"></script>
+  <script src="assets/js/numeros.js"></script>
+</body>
+</html>

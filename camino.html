@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El camino de 4 años · EPT 5.° B</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tw-config.js"></script>
+<link rel="stylesheet" href="assets/css/ept.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  /* Línea de tiempo dibujada a la izquierda de los capítulos */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 22px; width: 0;
+    border-left: 3px dashed #637545; opacity: .6;
+  }
+  @media (min-width: 768px) { .timeline::before { left: 34px; } }
+  .chapter-dot { position: absolute; left: 0; top: 4px; width: 46px; height: 46px; }
+  @media (min-width: 768px) { .chapter-dot { width: 70px; height: 70px; } }
+
+  /* Puntos de progreso de la receta */
+  .dot { width: 30px; height: 30px; }
+  .dot[aria-current="step"]::before { --fill: #637545; }
+  .dot.is-done::before { --fill: #9BA685; }
+  input[type=range] { accent-color: #637545; }
+</style>
+</head>
+<body class="bg-pattern bg-paper font-body text-ink min-h-screen overflow-x-hidden" data-page="camino">
+
+  <!-- Barra superior -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b-2 border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="menu.html" class="font-marker text-2xl">← Menú</a>
+      <nav class="hidden sm:flex gap-2 font-hand text-lg" aria-label="Años">
+        <a href="#anio-1" class="px-2 hover:underline">1.er</a><a href="#anio-2" class="px-2 hover:underline">2.do</a>
+        <a href="#anio-3" class="px-2 hover:underline">3.er</a><a href="#anio-4" class="px-2 hover:underline">4.to</a>
+      </nav>
+      <button type="button" data-proyecto-chip class="btn-sketch px-3 py-1 gap-2 text-sm" style="--fill:#f6f6ea"></button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-16">
+
+    <!-- Título + En 1 frase -->
+    <section class="pt-10 pb-8 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+      <div>
+        <p class="font-hand text-lg text-olive"><span data-pagenum></span> · Nivel por nivel</p>
+        <h1 class="font-marker font-bold text-6xl md:text-7xl leading-[.9]">El camino de <span class="scribble">4 años</span></h1>
+        <p class="mt-4 text-lg max-w-xl">Cada año fue un nivel. Para que se note cómo crecimos, todos los años se cuentan con el mismo molde:
+          <b>lo que sabíamos antes → lo que aprendimos → el proyecto → la frase del año.</b></p>
+      </div>
+      <aside class="sticky-note p-5 pt-6 max-w-xs mx-auto md:mx-0">
+        <p class="font-hand text-sm text-olive uppercase tracking-wider">En 1 frase</p>
+        <p class="font-marker text-2xl leading-tight">Pasamos de hacer cosas con las manos a manejar un pequeño negocio.</p>
+      </aside>
+    </section>
+
+    <!-- Capítulos -->
+    <div class="timeline space-y-14">
+      <!-- Los capítulos se dibujan desde assets/js/camino.js -->
+      <div id="chapters" class="space-y-14"></div>
+    </div>
+
+    <!-- Navegación entre páginas -->
+    <nav data-pagenav class="mt-16 pt-6 border-t-2 border-dashed border-ink/20 flex items-center gap-4" aria-label="Páginas"></nav>
+    <p class="mt-6 text-center font-hand text-olive">I.E. José Gálvez 2056 · 5.° B</p>
+  </main>
+
+  <script src="assets/js/ept.js"></script>
+  <script src="assets/js/camino.js"></script>
+</body>
+</html>

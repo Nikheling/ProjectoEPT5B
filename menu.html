@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú · EPT 5.° B</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tw-config.js"></script>
+<link rel="stylesheet" href="assets/css/ept.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Distribución bento: 2 columnas en celular, 4 en PC */
+  .bento { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  .span2 { grid-column: span 2; }
+  @media (min-width: 900px) {
+    .bento {
+      grid-template-columns: 1.15fr 1fr 1fr 1.15fr;
+      grid-template-rows: 260px 190px 190px 210px;
+      grid-template-areas:
+        "hero   phone  notif menu"
+        "person chart  chart menu"
+        "person chart  chart tags"
+        "person rate   map   map";
+    }
+    .span2 { grid-column: auto; }
+    .a-hero{grid-area:hero} .a-phone{grid-area:phone} .a-notif{grid-area:notif} .a-menu{grid-area:menu}
+    .a-person{grid-area:person} .a-chart{grid-area:chart} .a-tags{grid-area:tags} .a-rate{grid-area:rate} .a-map{grid-area:map}
+  }
+  /* Pista de "esto es una puerta" */
+  .door { position: absolute; right: 14px; bottom: 10px; font-family: 'Patrick Hand', cursive; font-size: 1rem; opacity: .75; transition: transform .2s; }
+  a.tile:hover .door { transform: translateX(4px); opacity: 1; }
+  a.tile:focus-visible { outline: 3px dashed #1f2416; outline-offset: 4px; border-radius: 30px; }
+</style>
+</head>
+<body class="bg-pattern bg-paper font-body text-ink min-h-screen p-3 md:p-8 overflow-x-hidden" data-page="menu">
+
+  <!-- Encabezado -->
+  <header class="max-w-6xl mx-auto mb-4 md:mb-6 flex flex-wrap items-end justify-between gap-4 px-2">
+    <div>
+      <p class="font-hand text-lg text-olive">I.E. José Gálvez 2056 · EPT · 5.° B</p>
+      <h1 class="font-marker font-bold text-5xl md:text-7xl leading-none">Ideas que se <span class="scribble">venden</span></h1>
+      <p class="font-hand text-lg mt-1">Sigue los números del 1 al 7 y llena tu mochila de habilidades.</p>
+    </div>
+    <button type="button" data-proyecto-chip class="btn-sketch px-4 py-1.5 gap-2" style="--fill:#f6f6ea"></button>
+  </header>
+
+  <main class="max-w-6xl mx-auto rounded-[36px] bg-deep p-3 md:p-5">
+    <nav class="bento" aria-label="Secciones del sitio">
+
+      <!-- 1 · ¿Qué es EPT? -->
+      <a data-goto="que-es" class="tile t-olive a-hero span2 p-6 overflow-hidden flex flex-col justify-end min-h-[260px]">
+        <svg class="boil absolute right-2 top-1 w-32 h-32 md:w-36 md:h-36" aria-hidden="true"><use href="#d-spark" class="doodle doodle-light"/></svg>
+        <svg class="boil absolute right-6 top-5 w-24 h-24 md:w-28 md:h-28" aria-hidden="true"><use href="#d-bulb" class="doodle"/></svg>
+        <svg class="boil absolute left-16 top-3 w-12 h-12" aria-hidden="true"><use href="#d-gear" class="doodle"/></svg>
+        <p class="font-hand text-xl text-paper/90">¿Qué es EPT? · Para qué sirve · Nosotros</p>
+        <h2 class="font-marker font-bold text-4xl md:text-[2.6rem] leading-[.95]">Del taller al emprendimiento</h2>
+        <span class="door">entrar →</span>
+      </a>
+
+      <!-- 7 · Vitrina virtual -->
+      <a data-goto="vitrina" class="tile t-sage a-phone p-4 flex items-center justify-center overflow-hidden min-h-[230px]">
+        <div class="shape w-36 h-[205px] p-2 pt-4 text-[10px]" style="--r:22px; --fill:#f6f6ea">
+          <div class="w-10 h-1.5 bg-ink rounded-full mx-auto mb-2"></div>
+          <p class="font-marker font-bold text-lg leading-none">EPT Store</p>
+          <p class="text-[9px] text-ink/60 mb-2">Vitrina virtual</p>
+          <div class="flex items-center gap-2 bg-paper rounded-lg p-1.5 mb-1.5"><svg class="w-9 h-9 shrink-0" aria-hidden="true"><use href="#d-trufa" class="doodle"/></svg><span>Trufas de pecana<br><b>hecho por nosotros</b></span></div>
+          <div class="flex items-center gap-2 bg-paper rounded-lg p-1.5 mb-2"><svg class="w-9 h-9 shrink-0" aria-hidden="true"><use href="#d-pecana" class="doodle"/></svg><span>Con pecanas<br>de verdad</span></div>
+          <div class="bg-olive text-card text-center rounded-full py-1 font-bold">Ver vitrina</div>
+        </div>
+      </a>
+
+      <!-- 2 · El camino de 4 años -->
+      <a data-goto="camino" class="tile t-paper a-notif p-4 flex flex-col justify-center gap-2 min-h-[200px]">
+        <div class="shape px-3 py-1.5 text-xs flex items-center gap-2" style="--fill:#EBEBD8"><svg class="w-7 h-7 shrink-0" aria-hidden="true"><use href="#d-trufa" class="doodle"/></svg><span><b>Nivel 1</b> · Crear</span></div>
+        <div class="shape px-3 py-1.5 text-xs flex items-center gap-2 ml-3" style="--fill:#EBEBD8"><svg class="w-7 h-7 shrink-0" aria-hidden="true"><use href="#d-pencil" class="doodle"/></svg><span><b>Nivel 2</b> · Diseñar</span></div>
+        <div class="shape px-3 py-1.5 text-xs flex items-center gap-2" style="--fill:#EBEBD8"><svg class="w-7 h-7 shrink-0" aria-hidden="true"><use href="#d-gear" class="doodle"/></svg><span><b>Nivel 3</b> · Gestionar</span></div>
+        <div class="shape px-3 py-1.5 text-xs flex items-center gap-2 ml-3" style="--fill:#EBEBD8"><svg class="w-7 h-7 shrink-0" aria-hidden="true"><use href="#d-cart" class="doodle"/></svg><span><b>Nivel 4</b> · Vender</span></div>
+        <p class="font-marker font-bold text-xl leading-none mt-1">El camino de 4 años</p>
+      </a>
+
+      <!-- 4 · Caja de herramientas -->
+      <a data-goto="herramientas" class="tile t-olive a-menu span2 p-4 flex flex-col">
+        <h2 class="font-marker font-bold text-3xl mb-2 leading-none">Caja de herramientas</h2>
+        <div class="flex flex-col gap-2 text-ink flex-1">
+          <div class="shape p-2 flex items-center gap-3"><svg class="w-10 h-10 shrink-0" aria-hidden="true"><use href="#d-book" class="doodle"/></svg><div class="text-xs flex-1"><b class="text-sm">Lean Canvas</b><br>Tu negocio en 9 bloques</div></div>
+          <div class="shape p-2 flex items-center gap-3"><svg class="w-10 h-10 shrink-0" aria-hidden="true"><use href="#d-bulb" class="doodle"/></svg><div class="text-xs flex-1"><b class="text-sm">Design Thinking</b><br>5 fases para crear</div></div>
+          <div class="shape p-2 flex items-center gap-3"><svg class="w-10 h-10 shrink-0" aria-hidden="true"><use href="#d-heart" class="doodle"/></svg><div class="text-xs flex-1"><b class="text-sm">Mapa de Empatía</b><br>Ponte en su lugar</div></div>
+          <div class="shape p-2 flex items-center gap-3"><svg class="w-10 h-10 shrink-0" aria-hidden="true"><use href="#d-pencil" class="doodle"/></svg><div class="text-xs flex-1"><b class="text-sm">Glosario</b><br>Conceptos en simple</div></div>
+        </div>
+        <span class="door">entrar →</span>
+      </a>
+
+      <!-- Mochila de habilidades: se llena al recorrer las páginas -->
+      <a data-goto="que-es" data-mochila class="tile t-sage a-person span2 p-4 pt-12 overflow-hidden min-h-[440px] flex flex-col">
+        <p class="absolute top-3 left-4 font-marker font-bold text-2xl leading-none">Tu mochila</p>
+        <div class="nube flex-1 flex flex-wrap justify-center content-center gap-1.5"></div>
+        <p class="cuenta font-marker font-bold text-2xl leading-none mt-2"></p>
+        <p class="sigue font-hand text-base leading-tight"></p>
+      </a>
+
+      <!-- 5 · Los números del negocio -->
+      <a data-goto="numeros" class="tile t-deep a-chart span2 p-5 flex flex-col overflow-hidden min-h-[300px]">
+        <div class="absolute right-5 top-3 font-marker font-bold text-7xl text-paper/10 select-none pointer-events-none">S/</div>
+        <p class="font-hand text-lg">Los números del negocio</p>
+        <p class="font-marker font-bold text-5xl leading-none">¿Cuántas <span class="text-3xl">trufas para no perder?</span></p>
+        <p class="font-hand text-lg text-sage">punto de equilibrio · costos · precio</p>
+        <div class="relative flex-1 flex items-end gap-2 md:gap-3 mt-3 min-h-[120px]" aria-hidden="true">
+          <svg class="boil absolute left-0 right-0 bottom-[55%] w-full h-4 z-10" viewBox="0 0 400 10" preserveAspectRatio="none" fill="none" stroke="#EBEBD8" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round"><path d="M0 5 H400"/></svg>
+          <div class="bar shape flex-1" style="height:30%; --fill:#EBEBD8; animation-delay:.05s"></div>
+          <div class="bar shape flex-1" style="height:42%; --fill:#EBEBD8; animation-delay:.1s"></div>
+          <div class="bar shape flex-1" style="height:55%; --fill:#9BA685; animation-delay:.15s"></div>
+          <div class="bar shape flex-1" style="height:48%; --fill:#EBEBD8; animation-delay:.2s"></div>
+          <div class="bar shape flex-1" style="height:78%; --fill:#9BA685; animation-delay:.25s"></div>
+          <div class="bar shape flex-1" style="height:66%; --fill:#EBEBD8; animation-delay:.3s"></div>
+          <div class="bar shape flex-1" style="height:90%; --fill:#9BA685; animation-delay:.35s"></div>
+        </div>
+        <span class="door">entrar →</span>
+      </a>
+
+      <!-- 6 · Marketing: 4P y AIDA -->
+      <a data-goto="marketing" class="tile t-sage a-tags p-3 grid grid-cols-2 gap-2 content-center min-h-[190px]">
+        <div class="flex flex-col items-center"><svg class="boil w-9 h-9" aria-hidden="true"><use href="#d-eye" class="doodle"/></svg><span class="font-hand">Atención</span></div>
+        <div class="flex flex-col items-center"><svg class="boil w-9 h-9" aria-hidden="true"><use href="#d-bulb" class="doodle"/></svg><span class="font-hand">Interés</span></div>
+        <div class="flex flex-col items-center"><svg class="boil w-9 h-9" aria-hidden="true"><use href="#d-heart" class="doodle"/></svg><span class="font-hand">Deseo</span></div>
+        <div class="flex flex-col items-center"><svg class="boil w-9 h-9" aria-hidden="true"><use href="#d-cart" class="doodle"/></svg><span class="font-hand">Acción</span></div>
+        <span class="sr-only">Marketing: 4P y AIDA</span>
+      </a>
+
+      <!-- 8 · Crea y Emprende -->
+      <a data-goto="crea" class="tile t-paper a-rate p-4 flex flex-col min-h-[190px]">
+        <div class="flex items-center gap-2">
+          <svg class="boil w-10 h-10" aria-hidden="true"><use href="#d-trophy" class="doodle"/></svg>
+          <p class="font-marker font-bold text-2xl leading-none">Crea y Emprende</p>
+        </div>
+        <div class="shape mt-3 flex-1 px-3 py-2" style="--fill:#EBEBD8; --r:18px 18px 18px 4px">
+          <p class="font-hand text-base leading-tight">Pitch en 60 segundos, el concurso y cómo formalizar.</p>
+        </div>
+      </a>
+
+      <!-- 3 · EPT en la vida real -->
+      <a data-goto="que-es#vida" class="tile t-paper a-map span2 overflow-hidden min-h-[210px]">
+        <svg class="boil absolute inset-0 w-full h-full" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" aria-hidden="true">
+          <path d="M-10 140 C 80 120, 120 160, 220 120 S 360 60, 420 80" stroke="#9BA685" stroke-width="12"/>
+          <path d="M-10 140 C 80 120, 120 160, 220 120 S 360 60, 420 80" stroke="#1f2416" stroke-width="2" stroke-dasharray="8 10"/>
+          <path d="M120 -10 C 130 60, 100 120, 140 210" stroke="#9BA685" stroke-width="8"/>
+          <path d="M300 -10 C 280 70, 320 130, 290 210" stroke="#9BA685" stroke-width="8"/>
+        </svg>
+        <div class="relative h-full p-4">
+          <p class="font-marker font-bold text-2xl leading-none">EPT en la vida real</p>
+          <span class="shape floaty absolute left-[8%] top-[48%] px-3 py-0.5 font-hand" style="--r:999px; --fill:#637545; color:#f6f6ea"><svg class="w-6 h-6 inline-block align-middle -mt-1" aria-hidden="true"><use href="#d-casa" class="doodle"/></svg> En casa</span>
+          <span class="shape floaty absolute left-[42%] top-[68%] px-3 py-0.5 font-hand" style="--r:999px; animation-delay:.8s"><svg class="w-6 h-6 inline-block align-middle -mt-1" aria-hidden="true"><use href="#d-maletin" class="doodle"/></svg> En el trabajo</span>
+          <span class="shape floaty absolute right-[5%] top-[30%] px-3 py-0.5 font-hand" style="--r:999px; --fill:#9BA685; animation-delay:1.4s"><svg class="w-6 h-6 inline-block align-middle -mt-1" aria-hidden="true"><use href="#d-barrio" class="doodle"/></svg> En el barrio</span>
+        </div>
+      </a>
+
+    </nav>
+  </main>
+
+  <footer class="max-w-6xl mx-auto mt-5 px-2 flex flex-wrap justify-between gap-2 font-hand text-base text-olive">
+    <span>I.E. José Gálvez 2056 · 5.° B</span>
+    <a href="index.html" class="underline">← volver a la portada</a>
+  </footer>
+
+  <script src="assets/js/ept.js"></script>
+</body>
+</html>

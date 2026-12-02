@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing: 4P y AIDA · EPT 5.° B</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tw-config.js"></script>
+<link rel="stylesheet" href="assets/css/ept.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  /* Pestañas de las 4P */
+  .p-tab[aria-selected="true"]::before { --fill: #637545; }
+  .p-tab[aria-selected="true"] { color: #f6f6ea; }
+
+  /* Mezcla: opción elegida */
+  .opcion[aria-pressed="true"]::before { --fill: #9BA685; }
+  .opcion:disabled { cursor: default; }
+
+  /* Embudo AIDA */
+  .nivel { position: relative; margin-inline: auto; cursor: pointer; width: calc(var(--w) * .6% + 40%); }
+  @media (min-width: 640px) { .nivel { width: calc(var(--w) * 1%); } }
+  .nivel:focus-visible { outline: 3px dashed #1f2416; outline-offset: 4px; border-radius: 26px; }
+  .nivel.activo::before { --fill: #455230; }
+  .nivel.activo { color: #f6f6ea; }
+  .nivel.activo .doodle { stroke: #f6f6ea; }
+  .nivel .num { width: 3.4em; background: rgba(246,246,234,.85); color: #1f2416; border: 2px solid #1f2416; border-radius: 8px; text-align: center; font: inherit; }
+  /* Vuelta 3D de 360° (como una moneda que gira y vuelve a mirar a la cámara), solo 3 cuadros */
+  @keyframes giro3d {
+    from { transform: perspective(800px) rotateY(0deg); }
+    to   { transform: perspective(800px) rotateY(360deg); }
+  }
+  .gira { animation: giro3d .5s steps(3, start); z-index: 5; }
+  .info { margin-inline: auto; width: min(100%, 560px); }
+  .pico { width: 0; height: 0; margin: 0 auto; border-left: 26px solid transparent; border-right: 26px solid transparent; border-top: 34px solid #1f2416; }
+
+  /* Cartel */
+  .cartel { transform: rotate(-1.5deg); }
+  .cartel .cinta { position: absolute; top: -12px; left: 50%; width: 90px; height: 24px; transform: translateX(-50%) rotate(3deg); background: rgba(155,166,133,.75); }
+  /* Doodles del cartel: viven en los costados para no tapar el texto */
+  .cartel-texto { max-width: 72%; margin-inline: auto; position: relative; z-index: 1; }
+  .deco-item, .deco-fija { position: absolute; width: 42px; height: 42px; }
+  @media (min-width: 768px) { .deco-item, .deco-fija { width: 52px; height: 52px; } }
+  .deco-a-0 { left: 3%;  top: 5%;  transform: rotate(-12deg); }
+  .deco-a-1 { right: 3%; top: 7%;  transform: rotate(10deg); }
+  .deco-i-0 { left: 2%;  top: 44%; transform: rotate(8deg); }
+  .deco-i-1 { right: 2%; top: 40%; transform: rotate(-8deg); }
+  .deco-d-0 { left: 4%;  top: 62%; transform: rotate(-6deg); }
+  .deco-d-1 { right: 4%; top: 60%; transform: rotate(12deg); }
+  .deco-acc-0 { left: 3%;  bottom: 5%; transform: rotate(6deg); }
+  .deco-acc-1 { right: 3%; bottom: 6%; transform: rotate(-10deg); }
+  .deco-fija.f1 { left: 4%;  top: 25%; width: 26px; height: 26px; }
+  .deco-fija.f2 { right: 5%; top: 24%; width: 30px; height: 30px; }
+  .deco-fija.f3 { left: 6%;  top: 80%; width: 22px; height: 22px; }
+  .deco-fija.f4 { right: 6%; top: 80%; width: 24px; height: 24px; }
+  .deco-fija.choco { left: -2px; bottom: 26%; width: 56px; height: 56px; transform: rotate(-24deg); }
+  @media (min-width: 768px) { .precio-sticker { right: -14px; } .deco-fija.choco { left: -14px; } }
+  .rayos { position: absolute; inset: -22px; z-index: -1; }
+  .precio-sticker { position: absolute; top: -18px; right: 0; width: 84px; height: 84px; transform: rotate(12deg); z-index: 2; }
+  .precio-sticker b { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Caveat', cursive; font-size: 1.45rem; line-height: .9; text-align: center; padding-top: 6px; }
+  .letra-input { width: 100%; background: transparent; border: 0; border-bottom: 2px dashed #637545; font: inherit; padding: 2px 0; }
+  .letra-input:focus { outline: none; border-bottom-style: solid; }
+
+  /* Quiz */
+  .resp.is-right::before { --fill: #9BA685; }
+  .resp.is-wrong::before { --fill: #EBEBD8; }
+  .resp.is-wrong { text-decoration: line-through; }
+
+  @keyframes saltito { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+  .saltito { animation: saltito 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .gira, .saltito { animation: none; } }
+</style>
+</head>
+<body class="bg-pattern bg-paper font-body text-ink min-h-screen overflow-x-hidden" data-page="marketing">
+
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b-2 border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="menu.html" class="font-marker text-2xl">← Menú</a>
+      <nav class="hidden md:flex gap-1 font-hand text-lg" aria-label="Secciones">
+        <a href="#cuatro-p" class="px-2 hover:underline">4P</a>
+        <a href="#mezcla" class="px-2 hover:underline">Mezcla</a>
+        <a href="#aida" class="px-2 hover:underline">AIDA</a>
+        <a href="#cartel" class="px-2 hover:underline">Cartel</a>
+        <a href="#que-letra" class="px-2 hover:underline">¿Qué letra?</a>
+      </nav>
+      <button type="button" data-proyecto-chip class="btn-sketch px-3 py-1 gap-2 text-sm" style="--fill:#f6f6ea"></button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-16">
+
+    <!-- ===== Inicio ===== -->
+    <section class="pt-10 pb-6 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+      <div>
+        <p class="font-hand text-lg text-olive"><span data-pagenum></span> · 4.to año</p>
+        <h1 class="font-marker font-bold text-6xl md:text-7xl leading-[.9]">Marketing: <span class="scribble">4P</span> y AIDA</h1>
+        <p class="mt-4 text-lg max-w-xl">Ya sabemos cuánto cuesta una trufa. Ahora: cómo hacer que la gente la conozca, la quiera y la compre.</p>
+        <p class="mt-2 font-hand text-base opacity-70">Las acciones de promoción son ejemplos.</p>
+      </div>
+      <div class="flex flex-col items-center gap-4">
+        <div class="relative">
+          <svg class="w-36 h-36 boil saltito" aria-hidden="true"><use href="#d-trufa-feliz" class="doodle"/></svg>
+          <svg class="w-20 h-20 absolute -right-14 top-4 boil floaty" style="--rot:-8deg" aria-hidden="true"><use href="#d-megafono" class="doodle"/></svg>
+        </div>
+        <aside class="sticky-note p-5 pt-6 max-w-xs">
+          <p class="font-hand text-sm text-olive uppercase tracking-wider">En 1 frase</p>
+          <p class="font-marker text-2xl leading-tight">Un buen producto no se vende solo: hay que mostrarlo, contarlo y dar ganas de comprarlo.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 1 · Las 4P ===== -->
+    <section id="cuatro-p" class="pt-10">
+      <h2 class="font-marker font-bold text-5xl leading-none">1 · Las 4P de nuestras trufas</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Las 4 decisiones de todo negocio. Toca cada una.</p>
+      <div id="p-tabs" class="grid grid-cols-4 gap-2 md:gap-3 mb-4" role="tablist" aria-label="Las 4P"></div>
+      <article id="p-panel" class="tile t-paper p-5 md:p-7" style="--r:26px" role="tabpanel" aria-live="polite"></article>
+    </section>
+
+    <!-- ===== 2 · Arma tu mezcla ===== -->
+    <section id="mezcla" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">2 · Arma tu mezcla</h2>
+      <div class="shape p-4 mt-3 mb-5 flex gap-3 items-center max-w-2xl" style="--fill:#f6f6ea; --r:18px">
+        <svg class="w-14 h-14 shrink-0" aria-hidden="true"><use href="#d-persona" class="doodle"/></svg>
+        <p><b class="font-marker text-2xl">El cliente:</b> una compañera del colegio que busca un regalo para el cumpleaños de su amiga. Tiene unos S/ 15. Elige una opción de cada P.</p>
+      </div>
+      <div id="mezcla-grid" class="grid md:grid-cols-2 gap-4"></div>
+      <div id="mezcla-res" class="mt-5" hidden></div>
+    </section>
+
+    <!-- ===== 3 · Embudo AIDA ===== -->
+    <section id="aida" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">3 · El embudo AIDA</h2>
+      <p class="font-hand text-xl mt-1 mb-5">El camino de una persona hasta comprar. En cada paso quedan menos. Toca un nivel; los números se pueden cambiar.</p>
+      <div class="grid lg:grid-cols-[1.25fr_1fr] gap-6 items-start">
+        <div>
+          <div id="embudo" class="flex flex-col gap-2.5"></div>
+          <div class="pico mt-1" aria-hidden="true"></div>
+        </div>
+        <div class="flex flex-col gap-4">
+          <div class="shape p-4 flex items-center gap-3" style="--fill:#f6f6ea; --r:20px">
+            <svg class="w-14 h-14 shrink-0 boil saltito" aria-hidden="true"><use href="#d-trufa-pensando" class="doodle"/></svg>
+            <p class="font-hand text-xl leading-tight">Toca un nivel del embudo: da una vuelta y debajo aparece qué hacer en ese paso.</p>
+          </div>
+          <div id="aida-res" class="tile t-deep p-5" style="--r:24px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4 · Arma tu cartel ===== -->
+    <section id="cartel" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">4 · Arma tu cartel AIDA</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Un cartel para el recreo. Elige una frase para cada letra o escribe la tuya.</p>
+      <div class="grid md:grid-cols-2 gap-6 items-start">
+        <div id="cartel-form" class="flex flex-col gap-4"></div>
+        <div class="md:sticky md:top-24">
+          <div class="cartel shape relative p-6 pt-9 pb-8 text-center" style="--fill:#f6f6ea; --r:8px">
+            <span class="cinta" aria-hidden="true"></span>
+            <!-- Precio en estrella -->
+            <span class="precio-sticker" aria-hidden="true">
+              <svg class="w-full h-full boil"><use href="#d-estrella" class="doodle"/></svg>
+              <b>S/ 2<br><small class="text-sm">c/u</small></b>
+            </span>
+            <!-- Doodles fijos: brillitos, barra de chocolate y pecana -->
+            <span class="deco-fija f1" aria-hidden="true"><svg class="w-full h-full boil"><use href="#d-brillo" class="doodle"/></svg></span>
+            <span class="deco-fija f2" aria-hidden="true"><svg class="w-full h-full boil"><use href="#d-brillo" class="doodle"/></svg></span>
+            <span class="deco-fija f3" aria-hidden="true"><svg class="w-full h-full boil"><use href="#d-brillo" class="doodle"/></svg></span>
+            <span class="deco-fija f4" aria-hidden="true"><svg class="w-full h-full boil"><use href="#d-pecana" class="doodle"/></svg></span>
+            <span class="deco-fija choco" aria-hidden="true"><svg class="w-full h-full boil"><use href="#d-choco" class="doodle"/></svg></span>
+            <!-- Doodles que cambian según la frase de cada letra -->
+            <div id="deco-a" aria-hidden="true"></div>
+            <div id="deco-i" aria-hidden="true"></div>
+            <div id="deco-d" aria-hidden="true"></div>
+            <div id="deco-acc" aria-hidden="true"></div>
+
+            <div class="cartel-texto">
+              <p id="c-a" class="font-marker font-bold text-4xl md:text-5xl leading-[.95]"></p>
+              <div class="relative w-32 h-32 mx-auto my-3">
+                <svg class="rayos boil" viewBox="0 0 100 100" fill="none" stroke="#9BA685" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+                  <path d="M50 2v12M50 86v12M2 50h12M86 50h12M16 16l9 9M75 75l9 9M84 16l-9 9M25 75l-9 9"/>
+                </svg>
+                <svg class="w-full h-full boil saltito" aria-hidden="true"><use href="#d-trufa-guino" class="doodle"/></svg>
+              </div>
+              <p id="c-i" class="text-lg"></p>
+              <p id="c-d" class="font-marker text-3xl leading-tight mt-3 text-deep"></p>
+              <p id="c-acc" class="shape inline-block mt-4 px-5 py-1.5 font-marker text-2xl text-card" style="--fill:#455230; --r:999px"></p>
+              <p class="font-hand text-base mt-3 opacity-70">Trufas de pecana · 5.° B</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5 · ¿Qué letra es? ===== -->
+    <section id="que-letra" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">5 · ¿Qué letra es?</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Lee la frase y elige a qué paso de AIDA pertenece.</p>
+      <div id="quiz" class="tile t-paper p-5 md:p-7 max-w-3xl" style="--r:26px"></div>
+    </section>
+
+    <nav data-pagenav class="mt-16 pt-6 border-t-2 border-dashed border-ink/20 flex items-center gap-4" aria-label="Páginas"></nav>
+    <p class="mt-6 text-center font-hand text-olive">I.E. José Gálvez 2056 · 5.° B</p>
+  </main>
+
+  <script src="assets/js/ept.js"></script>
+  <script src="assets/js/marketing.js"></script>
+</body>
+</html>
