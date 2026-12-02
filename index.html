@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPT: 4 años construyendo emprendedores</title>
+  <meta name="description" content="Todo lo que aprendimos en Educación para el Trabajo (EPT) en 4 años: del taller a la microempresa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Navegación ===== -->
+  <header class="nav" id="inicio">
+    <div class="nav__inner container">
+      <a href="#inicio" class="nav__logo">EPT<span>·4</span></a>
+      <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__menu" id="menu">
+        <a href="#evolucion">4 Años</a>
+        <a href="#herramientas">Herramientas</a>
+        <a href="#marketing">Marketing</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#glosario">Glosario</a>
+        <a href="#crea" class="nav__cta">Crea y Emprende</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="eyebrow">Educación para el Trabajo · 5.° B</p>
+        <h1>Del taller a la <span class="highlight">microempresa</span> en 4 años</h1>
+        <p class="hero__lead">
+          Empezamos tejiendo, cortando y horneando. Terminamos diseñando marcas,
+          armando modelos de negocio y vendiendo por internet. Este es el camino completo
+          del emprendedor EPT.
+        </p>
+        <div class="hero__actions">
+          <a href="#evolucion" class="btn btn--primary">Ver el recorrido</a>
+          <a href="#catalogo" class="btn btn--ghost">Ver proyectos</a>
+        </div>
+
+        <ul class="stats">
+          <li><strong>4</strong><span>años de aprendizaje</span></li>
+          <li><strong>12</strong><span>temas clave</span></li>
+          <li><strong>8</strong><span>proyectos en vitrina</span></li>
+          <li><strong>1</strong><span>meta: Crea y Emprende</span></li>
+        </ul>
+      </div>
+
+      <!-- Escalera de los 4 años (decorativa) -->
+      <div class="stairs container" aria-hidden="true">
+        <div class="stairs__step s1">🧵<small>Crear</small></div>
+        <div class="stairs__step s2">🎨<small>Diseñar</small></div>
+        <div class="stairs__step s3">📊<small>Gestionar</small></div>
+        <div class="stairs__step s4">🚀<small>Vender</small></div>
+      </div>
+    </section>
+
+    <!-- ===== Evolución 4 años (pestañas) ===== -->
+    <section class="section" id="evolucion">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">La evolución EPT</p>
+          <h2>Cuatro años, cuatro niveles</h2>
+          <p>Toca cada año para ver qué aprendimos, con qué herramientas y qué proyectos hicimos.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Años de EPT">
+          <button class="tab is-active" role="tab" aria-selected="true" data-year="1">
+            <span class="tab__num">1.er</span> Creación
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-year="2">
+            <span class="tab__num">2.do</span> Diseño
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-year="3">
+            <span class="tab__num">3.er</span> Negocio
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-year="4">
+            <span class="tab__num">4.to</span> Marketing
+          </button>
+        </div>
+
+        <!-- El contenido de cada año se dibuja desde js/main.js -->
+        <article class="year-card" id="year-card" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- ===== Herramientas interactivas ===== -->
+    <section class="section section--alt" id="herramientas">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Aprende haciendo</p>
+          <h2>Las herramientas del emprendedor</h2>
+          <p>No solo lo estudiamos: lo usamos. Prueba tú mismo.</p>
+        </header>
+
+        <!-- Calculadora punto de equilibrio -->
+        <div class="tool" id="calculadora">
+          <div class="tool__info">
+            <span class="badge badge--y1">1.er año</span>
+            <h3>Calculadora de Punto de Equilibrio</h3>
+            <p>
+              ¿Cuántos productos tienes que vender para <strong>no perder dinero</strong>?
+              Cambia los números y mira el resultado al instante.
+            </p>
+            <p class="formula">Punto de equilibrio = Costos fijos ÷ (Precio − Costo variable)</p>
+          </div>
+
+          <form class="calc" onsubmit="return false">
+            <label>
+              Costos fijos del mes (S/)
+              <small>Alquiler, herramientas, luz…</small>
+              <input type="number" id="cf" value="120" min="0" step="1" inputmode="decimal">
+            </label>
+            <label>
+              Costo variable por unidad (S/)
+              <small>Materiales de cada producto</small>
+              <input type="number" id="cv" value="4" min="0" step="0.5" inputmode="decimal">
+            </label>
+            <label>
+              Precio de venta (S/)
+              <small>Lo que paga el cliente</small>
+              <input type="number" id="pv" value="10" min="0" step="0.5" inputmode="decimal">
+            </label>
+
+            <div class="calc__result" id="calc-result" aria-live="polite"></div>
+            <div class="calc__bar" aria-hidden="true"><span id="calc-bar"></span></div>
+          </form>
+        </div>
+
+        <!-- Design Thinking -->
+        <div class="dt">
+          <div class="dt__head">
+            <span class="badge badge--y2">2.do año</span>
+            <h3>Design Thinking: 5 fases</h3>
+            <p>Así pasamos de un problema del colegio a un prototipo que funciona.</p>
+          </div>
+          <ol class="dt__steps">
+            <li><span class="dt__icon">❤️</span><strong>Empatizar</strong><p>Entrevistas y Mapa de Empatía: ¿qué siente y necesita el usuario?</p></li>
+            <li><span class="dt__icon">🎯</span><strong>Definir</strong><p>Escribimos el problema real en una sola frase clara.</p></li>
+            <li><span class="dt__icon">💡</span><strong>Idear</strong><p>Lluvia de ideas sin miedo: cantidad primero, calidad después.</p></li>
+            <li><span class="dt__icon">🛠️</span><strong>Prototipar</strong><p>Hacemos una versión rápida y barata para mostrar la idea.</p></li>
+            <li><span class="dt__icon">🔁</span><strong>Evaluar</strong><p>Con la Malla Receptora recogemos opiniones y mejoramos.</p></li>
+          </ol>
+        </div>
+
+        <!-- Lean Canvas -->
+        <div class="canvas-wrap">
+          <div class="dt__head">
+            <span class="badge badge--y3">3.er año</span>
+            <h3>Lean Canvas de ejemplo: <em>EcoMaceta</em></h3>
+            <p>Los 9 bloques que convierten una idea en un negocio. Toca cada bloque.</p>
+          </div>
+          <div class="canvas">
+            <details class="cv cv--problema" open><summary>1 · Problema</summary><p>Las botellas de plástico del colegio terminan en la basura y las aulas no tienen plantas.</p></details>
+            <details class="cv cv--solucion"><summary>2 · Solución</summary><p>Macetas pintadas a mano hechas con botellas recicladas, con una planta pequeña.</p></details>
+            <details class="cv cv--metricas"><summary>3 · Métricas clave</summary><p>Macetas vendidas por semana y botellas recicladas.</p></details>
+            <details class="cv cv--propuesta"><summary>4 · Propuesta de valor única</summary><p>“Decora tu espacio y ayuda al planeta por menos de S/ 10.”</p></details>
+            <details class="cv cv--ventaja"><summary>5 · Ventaja injusta</summary><p>Diseños hechos a mano por estudiantes y material reciclado gratis del propio colegio.</p></details>
+            <details class="cv cv--canales"><summary>6 · Canales</summary><p>Feria escolar, WhatsApp Business e Instagram del aula.</p></details>
+            <details class="cv cv--segmento"><summary>7 · Segmento de clientes</summary><p>Padres de familia, docentes y vecinos que quieren regalos ecológicos.</p></details>
+            <details class="cv cv--costos"><summary>8 · Estructura de costos</summary><p>Pintura, plantas pequeñas, tierra y stickers de la marca.</p></details>
+            <details class="cv cv--ingresos"><summary>9 · Flujo de ingresos</summary><p>Venta directa a S/ 8 cada una y combos de 3 por S/ 20.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Marketing ===== -->
+    <section class="section" id="marketing">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">4.to año</p>
+          <h2>Marketing: cómo hacer que te compren</h2>
+          <p>Un buen producto no basta. Hay que saber mostrarlo y venderlo.</p>
+        </header>
+
+        <div class="mk">
+          <div class="mk__col">
+            <h3>Las 4P del Marketing</h3>
+            <div class="p4">
+              <div class="p4__item"><span>📦</span><strong>Producto</strong><p>Qué vendes y qué lo hace especial.</p></div>
+              <div class="p4__item"><span>💲</span><strong>Precio</strong><p>Cuánto cuesta, sin perder dinero.</p></div>
+              <div class="p4__item"><span>📍</span><strong>Plaza</strong><p>Dónde y cómo llega al cliente.</p></div>
+              <div class="p4__item"><span>📣</span><strong>Promoción</strong><p>Cómo se entera la gente.</p></div>
+            </div>
+          </div>
+
+          <div class="mk__col">
+            <h3>Embudo AIDA</h3>
+            <ol class="funnel">
+              <li class="f1"><strong>Atención</strong><span>Un afiche llamativo en la feria</span></li>
+              <li class="f2"><strong>Interés</strong><span>“¿Sabías que está hecho con reciclaje?”</span></li>
+              <li class="f3"><strong>Deseo</strong><span>Lo ves, lo tocas, lo quieres</span></li>
+              <li class="f4"><strong>Acción</strong><span>¡Compra por WhatsApp!</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Catálogo ===== -->
+    <section class="section section--alt" id="catalogo">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Vitrina de proyectos</p>
+          <h2>Catálogo Virtual EPT</h2>
+          <p>Ejemplos de lo que se crea en el curso. Filtra por categoría y abre la ficha de cada uno.</p>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filtrar proyectos">
+          <button class="chip is-active" data-filter="todos">Todos</button>
+          <button class="chip" data-filter="eco">♻️ Eco</button>
+          <button class="chip" data-filter="alimentos">🍪 Alimentos</button>
+          <button class="chip" data-filter="textil">🧶 Textil</button>
+          <button class="chip" data-filter="papeleria">📒 Papelería</button>
+        </div>
+
+        <div class="grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Glosario ===== -->
+    <section class="section" id="glosario">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Glosario interactivo</p>
+          <h2>Conceptos clave, en simple</h2>
+          <p>Toca (o pasa el cursor sobre) cada tarjeta para voltearla.</p>
+        </header>
+        <div class="flip-grid" id="glossary"></div>
+      </div>
+    </section>
+
+    <!-- ===== Crea y Emprende ===== -->
+    <section class="section crea" id="crea">
+      <div class="container crea__inner">
+        <div class="crea__text">
+          <p class="eyebrow eyebrow--light">La meta final</p>
+          <h2>Listos para <span>Crea y Emprende</span></h2>
+          <p>
+            Todo lo aprendido en estos 4 años nos prepara para las ferias escolares y para el
+            concurso nacional <strong>Crea y Emprende</strong> del MINEDU, donde los estudiantes
+            presentan su emprendimiento frente a un jurado.
+          </p>
+          <ul class="crea__list">
+            <li><span>1.er</span> Sabemos <strong>fabricar</strong> y calcular costos.</li>
+            <li><span>2.do</span> Sabemos <strong>diseñar</strong> marcas y prototipos.</li>
+            <li><span>3.er</span> Sabemos <strong>organizar</strong> un negocio con Lean Canvas.</li>
+            <li><span>4.to</span> Sabemos <strong>vender</strong> y presentar un pitch.</li>
+          </ul>
+        </div>
+
+        <div class="pitch">
+          <h3>🎤 Practica tu Elevator Pitch</h3>
+          <p>Tienes <strong>60 segundos</strong>. Sigue la guía mientras corre el tiempo.</p>
+          <div class="pitch__timer" id="pitch-time">01:00</div>
+          <p class="pitch__step" id="pitch-step">Presiona “Empezar” cuando estés listo.</p>
+          <div class="pitch__actions">
+            <button class="btn btn--primary" id="pitch-start">Empezar</button>
+            <button class="btn btn--ghost-light" id="pitch-reset">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container formal">
+        <h3>Formalización básica</h3>
+        <div class="formal__grid">
+          <div><strong>RUC</strong><p>Número que identifica a tu negocio ante el Estado.</p></div>
+          <div><strong>SUNAT</strong><p>Entidad donde se registra el negocio y se pagan impuestos.</p></div>
+          <div><strong>Boleta</strong><p>Comprobante que entregas al cliente cuando te compra.</p></div>
+          <div><strong>INDECOPI</strong><p>Donde registras tu marca para que nadie la copie.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>EPT · 4 años</strong> — Proyecto del área de Educación para el Trabajo · 5.° B</p>
+      <p class="footer__small">Hecho por estudiantes, para futuros emprendedores. 🚀</p>
+    </div>
+  </footer>
+
+  <!-- ===== Modal ficha EPT ===== -->
+  <dialog class="modal" id="modal">
+    <button class="modal__close" aria-label="Cerrar">×</button>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
