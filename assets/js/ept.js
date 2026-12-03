@@ -74,7 +74,8 @@
     'd-celular': '<rect x="17" y="4" width="30" height="56" rx="6" fill="#f6f6ea"/><path d="M27 10h10M30 53h4"/><path d="M23 18h18v26H23z" fill="#9BA685"/><path d="M27 26h10M27 32h7"/>',
     'd-estrella': '<path d="M32 5l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 23l17-2z" fill="#9BA685"/>',
     'd-tienda': '<path d="M8 28h48v30H8z" fill="#f6f6ea"/><path d="M4 16h56l-4 12H8z" fill="#9BA685"/><path d="M14 16l-2 12M24 16l-1 12M34 16v12M44 16l1 12M54 16l2 12M6 16l6-10h40l6 10"/><path d="M14 36h14v22H14z" fill="#9BA685"/><rect x="34" y="36" width="16" height="12" fill="#EBEBD8"/>',
-    'd-chat': '<path d="M8 10h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H28L14 56V44H8a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#f6f6ea"/><path d="M14 22h32M14 31h20"/>',
+    'd-reinicio': '<path d="M50 22A21 21 0 1 0 53 36" stroke-width="5"/><path d="M52 8v15H37" stroke-width="5"/>',
+    'd-chat':'<path d="M8 10h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H28L14 56V44H8a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#f6f6ea"/><path d="M14 22h32M14 31h20"/>',
     'd-micro': '<rect x="22" y="4" width="20" height="32" rx="10" fill="#9BA685"/><path d="M14 28c0 11 8 17 18 17s18-6 18-17M32 45v11M22 58h20M27 14h5M27 21h5"/>',
     'd-diploma': '<rect x="6" y="10" width="52" height="38" rx="3" fill="#f6f6ea"/><path d="M14 20h36M14 28h26M14 36h16"/><path d="M41 51l-3 10 8-4 8 4-3-10" fill="#637545"/><circle cx="46" cy="44" r="8" fill="#9BA685"/>',
     'd-alerta': '<path d="M32 6l28 50H4z" fill="#9BA685"/><path d="M32 24v15M32 47v1" stroke-width="5"/>',
@@ -235,6 +236,48 @@
       link(prev, '← anterior', 'text-left') +
       `<a href="menu.html" class="btn-sketch px-5 py-1.5 font-marker text-2xl shrink-0">Menú</a>` +
       link(next, 'siguiente →', 'text-right');
+  });
+
+  /* ---------- Botón "Reiniciar recorrido" (arriba a la derecha) ---------- */
+  // Borra todo lo guardado (sellos, mochila, proyecto, receta, Lean Canvas)
+  // para que el siguiente visitante empiece de cero.
+  const reiniciar = document.createElement('button');
+  reiniciar.type = 'button';
+  reiniciar.className = 'btn-reinicio btn-sketch shrink-0';
+  reiniciar.style.setProperty('--fill', '#f6f6ea');
+  reiniciar.setAttribute('aria-label', 'Reiniciar recorrido');
+  reiniciar.title = 'Reiniciar recorrido';
+  reiniciar.innerHTML = '<svg class="w-5 h-5" aria-hidden="true"><use href="#d-reinicio" class="doodle"/></svg>';
+  const chipHeader = document.querySelector('header [data-proyecto-chip]');
+  if (chipHeader) {
+    const grupo = document.createElement('span');
+    grupo.className = 'flex items-center gap-2 shrink-0';
+    chipHeader.replaceWith(grupo);
+    grupo.append(chipHeader, reiniciar);
+  } else {
+    reiniciar.classList.add('btn-reinicio-fijo');
+    document.body.append(reiniciar);
+  }
+
+  const confirmar = document.createElement('dialog');
+  confirmar.className = 'dlg-reinicio';
+  confirmar.innerHTML = `
+    <form method="dialog" class="shape p-5 text-center" style="--fill:#f6f6ea; --r:22px">
+      <svg class="w-14 h-14 mx-auto" aria-hidden="true"><use href="#d-reinicio" class="doodle"/></svg>
+      <p class="font-marker font-bold text-3xl leading-none mt-2">¿Reiniciar el recorrido?</p>
+      <p class="mt-2">Se borran los sellos, la mochila y lo que escribiste. Vuelves a la portada para empezar de cero.</p>
+      <div class="flex justify-center gap-3 mt-4">
+        <button value="si" class="btn-sketch px-4 py-1 font-marker text-2xl" style="--fill:#455230; color:#f6f6ea">Sí, reiniciar</button>
+        <button value="no" class="btn-sketch px-4 py-1 font-marker text-2xl" style="--fill:#EBEBD8">Cancelar</button>
+      </div>
+    </form>`;
+  document.body.append(confirmar);
+  reiniciar.addEventListener('click', () => confirmar.showModal());
+  confirmar.addEventListener('click', (e) => { if (e.target === confirmar) confirmar.close('no'); });
+  confirmar.addEventListener('close', () => {
+    if (confirmar.returnValue !== 'si') return;
+    Object.keys(localStorage).filter((k) => k.startsWith('ept-')).forEach((k) => localStorage.removeItem(k));
+    location.href = 'index.html';
   });
 
   window.EPT = { PAGES, READY, PROYECTOS, HABILIDADES, proyecto, toast: showToast };
