@@ -17,7 +17,7 @@
     { id: 'crea',         title: 'Crea y Emprende',         href: 'crea-y-emprende.html' },
   ];
   // Páginas ya construidas; las demás muestran "en construcción"
-  const READY = new Set(['que-es', 'camino', 'herramientas', 'numeros', 'marketing']);
+  const READY = new Set(['que-es', 'camino', 'herramientas', 'numeros', 'marketing', 'vitrina', 'crea']);
 
   /* ---------- Proyectos para "Elige tu proyecto" ---------- */
   const PROYECTOS = {
@@ -73,6 +73,13 @@
     'd-brillo': '<path d="M32 4c3 17 11 25 28 28-17 3-25 11-28 28-3-17-11-25-28-28 17-3 25-11 28-28z" fill="#9BA685"/>',
     'd-celular': '<rect x="17" y="4" width="30" height="56" rx="6" fill="#f6f6ea"/><path d="M27 10h10M30 53h4"/><path d="M23 18h18v26H23z" fill="#9BA685"/><path d="M27 26h10M27 32h7"/>',
     'd-estrella': '<path d="M32 5l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 23l17-2z" fill="#9BA685"/>',
+    'd-tienda': '<path d="M8 28h48v30H8z" fill="#f6f6ea"/><path d="M4 16h56l-4 12H8z" fill="#9BA685"/><path d="M14 16l-2 12M24 16l-1 12M34 16v12M44 16l1 12M54 16l2 12M6 16l6-10h40l6 10"/><path d="M14 36h14v22H14z" fill="#9BA685"/><rect x="34" y="36" width="16" height="12" fill="#EBEBD8"/>',
+    'd-chat': '<path d="M8 10h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H28L14 56V44H8a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#f6f6ea"/><path d="M14 22h32M14 31h20"/>',
+    'd-micro': '<rect x="22" y="4" width="20" height="32" rx="10" fill="#9BA685"/><path d="M14 28c0 11 8 17 18 17s18-6 18-17M32 45v11M22 58h20M27 14h5M27 21h5"/>',
+    'd-diploma': '<rect x="6" y="10" width="52" height="38" rx="3" fill="#f6f6ea"/><path d="M14 20h36M14 28h26M14 36h16"/><path d="M41 51l-3 10 8-4 8 4-3-10" fill="#637545"/><circle cx="46" cy="44" r="8" fill="#9BA685"/>',
+    'd-alerta': '<path d="M32 6l28 50H4z" fill="#9BA685"/><path d="M32 24v15M32 47v1" stroke-width="5"/>',
+    'd-cara-feliz': '<circle cx="32" cy="32" r="26" fill="#f6f6ea"/><path d="M21 28q3.5-4 7 0M36 28q3.5-4 7 0M20 38q12 12 24 0"/>',
+    'd-cara-triste': '<circle cx="32" cy="32" r="26" fill="#EBEBD8"/><circle cx="24" cy="28" r="2.6" fill="#1f2416"/><circle cx="40" cy="28" r="2.6" fill="#1f2416"/><path d="M22 46q10-9 20 0M18 20l8-2M46 20l-8-2"/>',
     'd-boleta': '<path d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="#f6f6ea"/><path d="M21 16h22M21 24h16M21 32h22M21 40h10M37 40h6"/>',
   };
 

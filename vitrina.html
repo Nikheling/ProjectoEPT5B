@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitrina virtual · EPT 5.° B</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/js/tw-config.js"></script>
+<link rel="stylesheet" href="assets/css/ept.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  /* Etiqueta de precio colgando */
+  .etiqueta-precio { position: absolute; top: -14px; right: 14px; transform: rotate(8deg); z-index: 2; }
+  .etiqueta-precio::after { content: ''; position: absolute; top: -10px; left: 50%; width: 2px; height: 12px; background: #1f2416; }
+
+  /* Ficha (ventana) */
+  dialog.ficha { max-width: min(760px, 94vw); width: 100%; padding: 0; border: 0; background: transparent; color: inherit; }
+  dialog.ficha::backdrop { background: rgba(31,36,22,.55); }
+  dialog.ficha[open] { animation: pop .3s ease-out both; }
+
+  /* Contador + / − */
+  .cuenta button { width: 38px; height: 38px; }
+
+  /* Teléfono del pedido */
+  .fono { max-width: 340px; margin-inline: auto; }
+  .burbuja { position: relative; background: #f6f6ea; border: 2px solid #1f2416; border-radius: 16px 16px 4px 16px; padding: 10px 12px; white-space: pre-line; }
+  .burbuja-cliente { border-radius: 16px 16px 16px 4px; background: #EBEBD8; }
+
+  #aviso[hidden] { display: none; }
+
+  /* Chat de atención */
+  .resp-chat.is-right::before { --fill: #9BA685; }
+  .resp-chat.is-wrong::before { --fill: #EBEBD8; }
+  .resp-chat.is-wrong { text-decoration: line-through; }
+</style>
+</head>
+<body class="bg-pattern bg-paper font-body text-ink min-h-screen overflow-x-hidden" data-page="vitrina">
+
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b-2 border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="menu.html" class="font-marker text-2xl">← Menú</a>
+      <nav class="hidden md:flex gap-1 font-hand text-lg" aria-label="Secciones">
+        <a href="#estante" class="px-2 hover:underline">Estante</a>
+        <a href="#pedido" class="px-2 hover:underline">Pedido</a>
+        <a href="#atencion" class="px-2 hover:underline">Atención al cliente</a>
+      </nav>
+      <button type="button" data-proyecto-chip class="btn-sketch px-3 py-1 gap-2 text-sm" style="--fill:#f6f6ea"></button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-16">
+
+    <!-- ===== Inicio ===== -->
+    <section class="pt-10 pb-6 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+      <div>
+        <p class="font-hand text-lg text-olive"><span data-pagenum></span> · 4.to año · Catálogos</p>
+        <h1 class="font-marker font-bold text-6xl md:text-7xl leading-[.9]">Vitrina <span class="scribble">virtual</span></h1>
+        <p class="mt-4 text-lg max-w-xl">Nuestra tienda de trufas: el producto, su ficha, cómo pedirlo y cómo atender a quien compra.</p>
+        <p class="mt-2 font-hand text-base opacity-70">Precios estimados. El pedido es una simulación: no se envía a nadie.</p>
+      </div>
+      <div class="flex flex-col items-center gap-4">
+        <div class="relative">
+          <svg class="w-40 h-40 boil" aria-hidden="true"><use href="#d-tienda" class="doodle"/></svg>
+          <svg class="w-10 h-10 absolute -left-6 top-2 boil floaty" aria-hidden="true"><use href="#d-brillo" class="doodle"/></svg>
+          <svg class="w-12 h-12 absolute -right-8 top-10 boil floaty" style="animation-delay:.8s" aria-hidden="true"><use href="#d-estrella" class="doodle"/></svg>
+        </div>
+        <aside class="sticky-note p-5 pt-6 max-w-xs">
+          <p class="font-hand text-sm text-olive uppercase tracking-wider">En 1 frase</p>
+          <p class="font-marker text-2xl leading-tight">La vitrina muestra el producto como el cliente lo quiere ver: bonito, claro y fácil de pedir.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 1 · Estante ===== -->
+    <section id="estante" class="pt-10">
+      <h2 class="font-marker font-bold text-5xl leading-none">1 · El estante</h2>
+      <p class="font-hand text-xl mt-1 mb-7">Toca "Ver ficha" para conocer cada producto.</p>
+      <div id="estante-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div class="h-3 mt-4 rounded-full bg-deep/80" aria-hidden="true"></div>
+    </section>
+
+    <!-- Ficha del producto -->
+    <dialog id="ficha" class="ficha" aria-labelledby="ficha-titulo">
+      <div class="shape p-5 md:p-7 max-h-[86vh] overflow-y-auto" style="--fill:#f6f6ea; --r:26px">
+        <div id="ficha-cuerpo"></div>
+        <form method="dialog" class="mt-5 flex flex-wrap gap-3">
+          <button value="agregar" id="ficha-agregar" class="btn-sketch px-5 py-1.5 font-marker text-2xl" style="--fill:#9BA685">Agregar al pedido</button>
+          <button value="cerrar" class="btn-sketch px-5 py-1.5 font-marker text-2xl" style="--fill:#EBEBD8">Cerrar</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- ===== 2 · Pedido por WhatsApp ===== -->
+    <section id="pedido" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">2 · Arma tu pedido</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Elige cantidades y mira cómo se arma el mensaje de WhatsApp.</p>
+      <div class="grid md:grid-cols-[1fr_auto] gap-8 items-start">
+        <div class="flex flex-col gap-4">
+          <div id="carrito" class="flex flex-col gap-3"></div>
+          <fieldset class="shape p-4" style="--fill:#f6f6ea; --r:18px">
+            <legend class="sr-only">Recojo</legend>
+            <p class="font-marker font-bold text-2xl leading-none mb-2 flex items-center gap-2"><svg class="w-8 h-8" aria-hidden="true"><use href="#d-clock" class="doodle"/></svg> ¿Cuándo lo recoges?</p>
+            <label class="flex items-center gap-2 font-hand text-lg"><input type="radio" name="recojo" value="hoy" checked class="accent-[#455230] w-5 h-5"> Hoy, en el recreo</label>
+            <label class="flex flex-wrap items-center gap-2 font-hand text-lg mt-1"><input type="radio" name="recojo" value="encargo" class="accent-[#455230] w-5 h-5"> Por encargo para el
+              <select id="dia" class="bg-transparent border-b-2 border-dashed border-olive font-hand text-lg">
+                <option>lunes</option><option>martes</option><option>miércoles</option><option>jueves</option><option selected>viernes</option>
+              </select>
+            </label>
+          </fieldset>
+          <p id="aviso" class="font-hand text-lg flex items-center gap-2" hidden><svg class="w-8 h-8 shrink-0" aria-hidden="true"><use href="#d-alerta" class="doodle"/></svg> <span></span></p>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="fono shape p-3" style="--fill:#455230; --r:34px">
+          <div class="w-16 h-1.5 bg-paper/70 rounded-full mx-auto mb-2" aria-hidden="true"></div>
+          <div class="flex items-center gap-2 px-2 pb-2 text-card">
+            <svg class="w-10 h-10 shape p-1" style="--fill:#f6f6ea; --r:999px" aria-hidden="true"><use href="#d-tienda" class="doodle"/></svg>
+            <div><p class="font-marker text-2xl leading-none">Trufas 5.° B</p><p class="font-hand text-sm opacity-80">simulación</p></div>
+          </div>
+          <div class="bg-paper rounded-[22px] p-3 min-h-[300px] flex flex-col gap-2 justify-end">
+            <p class="burbuja burbuja-cliente self-start text-sm max-w-[85%]">Hola, ¿qué tienen hoy?</p>
+            <p class="burbuja burbuja-cliente self-start text-sm max-w-[85%]">Trufa suelta S/ 2.00 · Cajita de 6 S/ 11.00 · Encargos desde 12 trufas.</p>
+            <p id="mensaje" class="burbuja self-end text-sm max-w-[90%]" aria-live="polite"></p>
+          </div>
+          <button id="copiar" class="btn-sketch w-full mt-3 py-1.5 font-marker text-2xl gap-2" style="--fill:#9BA685"><svg class="w-7 h-7" aria-hidden="true"><use href="#d-chat" class="doodle"/></svg> Copiar mensaje</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3 · Atención al cliente ===== -->
+    <section id="atencion" class="pt-14">
+      <h2 class="font-marker font-bold text-5xl leading-none">3 · Atención al cliente</h2>
+      <p class="font-hand text-xl mt-1 mb-5">Llegan mensajes de clientes. Elige la mejor respuesta.</p>
+      <div id="chat" class="tile t-sage p-5 md:p-7 max-w-3xl" style="--r:26px"></div>
+    </section>
+
+    <nav data-pagenav class="mt-16 pt-6 border-t-2 border-dashed border-ink/20 flex items-center gap-4" aria-label="Páginas"></nav>
+    <p class="mt-6 text-center font-hand text-olive">I.E. José Gálvez 2056 · 5.° B</p>
+  </main>
+
+  <script src="assets/js/ept.js"></script>
+  <script src="assets/js/vitrina.js"></script>
+</body>
+</html>
